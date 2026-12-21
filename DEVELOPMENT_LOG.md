@@ -70,3 +70,27 @@ npm run dev        # Vite on http://localhost:5174 (or next free port)
 
 Admin: `admin@uniquemobileplace.pk` / `ChangeMe@12345` (change it).
 Docs: `README.md`, `docs/API.md`, `docs/PRODUCT_IMAGES.md`.
+
+---
+
+## Deployment status (paused 2026-12-21)
+
+### Done
+- MongoDB Atlas connected and seeded: 11 products, 8 brands, 4 categories, admin + demo customer.
+- GitHub repository created: Aptech-Faculty/unique-mobile-place (private).
+- Local git repo initialized; 2 commits on branch `main`.
+- Backend made serverless-ready: admin image uploads now persist in MongoDB GridFS (no local disk), `backend/api/index.js` Vercel entry, `backend/vercel.json`.
+- `frontend/vercel.json` created (SPA rewrites).
+- Header/footer logo now reads `storeLogo` / `storeName` from settings.
+- Vercel access token verified (user `uaaptechfaculty-2409`).
+
+### Pending (continue tomorrow)
+1. Push to GitHub - blocked: the fine-grained GitHub token has no access to the new private repo. Grant the token access to the repo (or use a token with `repo` scope / the browser session).
+2. Deploy `backend/` to Vercel (set env: MONGO_URI, JWT_SECRET, JWT_EXPIRES_IN, CLIENT_URL, NODE_ENV=production, COOKIE_SECURE=true).
+3. Add `/api/(.*)` rewrite in `frontend/vercel.json` pointing to the deployed API, then deploy `frontend/` to Vercel.
+4. Set backend `CLIENT_URL` to the live frontend URL and redeploy.
+5. Verify live site: browse, login, cart, checkout, admin, logo.
+6. Rotate all tokens shared during setup; delete `.deploy-tokens.json` when done (gitignored).
+
+### Credentials note
+Local `backend/.env` now points to Atlas. Tokens are only in the gitignored `.deploy-tokens.json` - never commit them.
