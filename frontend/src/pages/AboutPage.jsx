@@ -43,10 +43,10 @@ export default function AboutPage() {
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <img src="/images/products/samsung-galaxy-a07-2.jpeg" alt="Samsung Galaxy A07" className="aspect-[3/4] w-full rounded-2xl border border-line bg-surface object-contain p-4" />
-          <img src="/images/products/apple-usb-c-20w-adapter-1.jpeg" alt="Apple USB-C 20W Power Adapter" className="mt-8 aspect-[3/4] w-full rounded-2xl border border-line bg-surface object-contain p-4" />
-          <img src="/images/products/zictro-nova-pro-1.jpeg" alt="ZICTRO NOVA PRO earbuds" className="-mt-4 aspect-[3/4] w-full rounded-2xl border border-line bg-surface object-contain p-4" />
-          <img src="/images/products/sovo-beat-sbs-505-1.jpeg" alt="SOVO BEAT speaker" className="mt-4 aspect-[3/4] w-full rounded-2xl border border-line bg-surface object-contain p-4" />
+          <img src="/images/products/galaxy_A07_black.jpg" alt="Samsung Galaxy A07" className="aspect-[3/4] w-full rounded-2xl border border-line bg-surface object-contain p-4" />
+          <img src="/images/products/usb_c_20W_power_adapter_green.jpg" alt="Apple USB-C 20W Power Adapter" className="mt-8 aspect-[3/4] w-full rounded-2xl border border-line bg-surface object-contain p-4" />
+          <img src="/images/products/zictro_nova_pro.jpg" alt="ZICTRO NOVA PRO earbuds" className="-mt-4 aspect-[3/4] w-full rounded-2xl border border-line bg-surface object-contain p-4" />
+          <img src="/images/products/beat.jpg" alt="SOVO BEAT speaker" className="mt-4 aspect-[3/4] w-full rounded-2xl border border-line bg-surface object-contain p-4" />
         </div>
       </section>
 

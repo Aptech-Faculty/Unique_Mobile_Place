@@ -61,7 +61,7 @@ export default function HomePage() {
   }, []);
 
   const heroProduct = featured[0] || trending[0] || null;
-  const heroImage = settings.heroImage || heroProduct?.images?.[0] || '/images/products/nubia-a36-1.jpeg';
+  const heroImage = settings.heroImage || heroProduct?.images?.[0] || '/images/products/nubia_A36.jpg';
 
   return (
     <div>
