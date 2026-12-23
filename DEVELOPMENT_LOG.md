@@ -112,3 +112,10 @@ Local `backend/.env` now points to Atlas. Tokens are only in the gitignored `.de
 - `backend/src/scripts/seedData.js` was updated to the GridFS URLs, so a fresh seed against this Atlas database keeps working. The original files remain in git history if they are ever needed again.
 - Verified: frontend production build passes; backend serves the GridFS images with `image/jpeg` (e.g. `/api/upload/image/nubia_A36.jpg` → 200, 157 KB).
 - The original `/Images` folder (18 photos + 9 videos) was later deleted too: nothing in the app referenced it. A temporary backup was kept on the developer machine before deletion.
+
+### Session summary (2026-12-23, continued)
+- Stored all 13 product images in Atlas GridFS and repointed products/categories/banners/settings to `/api/upload/image/<filename>`; deleted the static image folders and the temporary `/products` folder.
+- Frontend and backend redeployed to Vercel (both Ready, Production): frontend `unique-mobile-place`, backend `unique-mobile-place-api`.
+- Verified in production: GridFS image serving (200, image/jpeg), product API returns GridFS URLs, live bundle contains the new URLs only.
+- Vercel access token for CLI deploys is in the gitignored `.deploy-tokens.json` at the repo root (rotate/revoke from the Vercel dashboard when needed).
+- Admin panel keeps working with the same URLs: uploads go to GridFS, removing an image from a product only detaches it (the file stays in Atlas).
