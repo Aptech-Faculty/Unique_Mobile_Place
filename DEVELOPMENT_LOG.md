@@ -111,3 +111,4 @@ Local `backend/.env` now points to Atlas. Tokens are only in the gitignored `.de
 - Frontend pages that used static product photos (About, Auth shell, Home hero fallback) now use the same GridFS URLs.
 - `backend/src/scripts/seedData.js` was updated to the GridFS URLs, so a fresh seed against this Atlas database keeps working. The original files remain in git history if they are ever needed again.
 - Verified: frontend production build passes; backend serves the GridFS images with `image/jpeg` (e.g. `/api/upload/image/nubia_A36.jpg` → 200, 157 KB).
+- The original `/Images` folder (18 photos + 9 videos) was later deleted too: nothing in the app referenced it. A temporary backup was kept on the developer machine before deletion.
