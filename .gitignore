@@ -10,3 +10,4 @@ backend/uploads/*
 Thumbs.db
 coverage/
 .deploy-tokens.json
+.vercel/

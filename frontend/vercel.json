@@ -3,5 +3,9 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "https://unique-mobile-place-api.vercel.app/api/$1" },
+    { "source": "/uploads/(.*)", "destination": "https://unique-mobile-place-api.vercel.app/uploads/$1" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }

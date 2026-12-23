@@ -73,24 +73,30 @@ Docs: `README.md`, `docs/API.md`, `docs/PRODUCT_IMAGES.md`.
 
 ---
 
-## Deployment status (paused 2026-12-21)
+## Deployment status (LIVE - completed 2026-12-23)
+
+### Live URLs
+- **Frontend:** https://unique-mobile-place.vercel.app
+- **Backend API:** https://unique-mobile-place-api.vercel.app (health: `/api/health`)
+- **Database:** MongoDB Atlas cluster `unique-mobile-place.azg60wr.mongodb.net`
 
 ### Done
 - MongoDB Atlas connected and seeded: 11 products, 8 brands, 4 categories, admin + demo customer.
-- GitHub repository created: Aptech-Faculty/unique-mobile-place (private).
-- Local git repo initialized; 2 commits on branch `main`.
-- Backend made serverless-ready: admin image uploads now persist in MongoDB GridFS (no local disk), `backend/api/index.js` Vercel entry, `backend/vercel.json`.
-- `frontend/vercel.json` created (SPA rewrites).
-- Header/footer logo now reads `storeLogo` / `storeName` from settings.
-- Vercel access token verified (user `uaaptechfaculty-2409`).
+- GitHub repository: Aptech-Faculty/unique-mobile-place - code pushed (`main`).
+- Backend made serverless-ready: admin image uploads persist in MongoDB GridFS (no local disk), `backend/api/index.js` Vercel entry, `backend/vercel.json`.
+- Backend deployed to Vercel (region iad1) with env: `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL`, `NODE_ENV=production`, `COOKIE_SECURE=true`.
+- Frontend deployed to Vercel with `/api/(.*)` and `/uploads/(.*)` rewrites proxying to the backend (same-origin cookies).
+- Atlas Network Access: `0.0.0.0/0` added to the **Unique_Mobile_Place** project (Vercel serverless has dynamic IPs).
+- Production verified: home, product details, categories/brands from Atlas, customer login, account page, admin login, admin dashboard (live KPIs), cart add/remove, SPA nested-route refresh, API proxy.
 
-### Pending (continue tomorrow)
-1. Push to GitHub - blocked: the fine-grained GitHub token has no access to the new private repo. Grant the token access to the repo (or use a token with `repo` scope / the browser session).
-2. Deploy `backend/` to Vercel (set env: MONGO_URI, JWT_SECRET, JWT_EXPIRES_IN, CLIENT_URL, NODE_ENV=production, COOKIE_SECURE=true).
-3. Add `/api/(.*)` rewrite in `frontend/vercel.json` pointing to the deployed API, then deploy `frontend/` to Vercel.
-4. Set backend `CLIENT_URL` to the live frontend URL and redeploy.
-5. Verify live site: browse, login, cart, checkout, admin, logo.
-6. Rotate all tokens shared during setup; delete `.deploy-tokens.json` when done (gitignored).
+### Fixed during deployment
+- GitHub push was blocked by a token without `repo` scope - new classic token with `repo` scope created.
+- Atlas TLS handshake from Vercel failed (`SSL alert number 80`) - root cause: the `0.0.0.0/0` allowlist entry had been added to the wrong Atlas project (`Indexing`). Added to the `Unique_Mobile_Place` project instead; connection then worked.
+
+### Still recommended
+1. Rotate all tokens shared during setup; delete `.deploy-tokens.json` when done (gitignored).
+2. Change the admin password after first login.
+
 
 ### Credentials note
 Local `backend/.env` now points to Atlas. Tokens are only in the gitignored `.deploy-tokens.json` - never commit them.
