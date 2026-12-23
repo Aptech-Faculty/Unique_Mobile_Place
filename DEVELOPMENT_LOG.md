@@ -100,3 +100,14 @@ Docs: `README.md`, `docs/API.md`, `docs/PRODUCT_IMAGES.md`.
 
 ### Credentials note
 Local `backend/.env` now points to Atlas. Tokens are only in the gitignored `.deploy-tokens.json` - never commit them.
+
+---
+
+## Product image migration to Atlas GridFS (2026-12-23)
+
+- The 13 high-quality product photos replaced the old catalogue images.
+- All 13 images were uploaded to MongoDB Atlas (GridFS bucket `uploads`) and every product, category and promo banner now references them as `/api/upload/image/<filename>`.
+- The old static copies in `frontend/public/images/products/` and the temporary `/products` folder were deleted from the repository; product imagery is served only by the backend from Atlas.
+- Frontend pages that used static product photos (About, Auth shell, Home hero fallback) now use the same GridFS URLs.
+- `backend/src/scripts/seedData.js` was updated to the GridFS URLs, so a fresh seed against this Atlas database keeps working. The original files remain in git history if they are ever needed again.
+- Verified: frontend production build passes; backend serves the GridFS images with `image/jpeg` (e.g. `/api/upload/image/nubia_A36.jpg` → 200, 157 KB).

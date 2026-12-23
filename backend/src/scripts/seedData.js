@@ -3,6 +3,10 @@
 // Prices and stock are PLACEHOLDERS (clearly marked in dataNote) and must be
 // verified and updated from the admin dashboard before going live.
 
+// Images live in MongoDB Atlas (GridFS bucket "uploads") and are served by the
+// backend at /api/upload/image/<filename>.
+const img = (filename) => `/api/upload/image/${filename}`;
+
 export const brands = [
   { name: 'SOVO', description: 'Pakistani mobile accessories brand.' },
   { name: 'Apple', description: 'Apple accessories for iPhone and iPad.' },
@@ -18,22 +22,22 @@ export const categories = [
   {
     name: 'Smartphones',
     description: 'Latest smartphones from the brands you trust.',
-    image: '/images/products/nubia-a36-1.jpeg',
+    image: img('nubia_A36.jpg'),
   },
   {
     name: 'Earbuds',
     description: 'Wireless earbuds for music, calls and gaming.',
-    image: '/images/products/sovo-gamo-sbt-922-1.jpeg',
+    image: img('gamo.jpg'),
   },
   {
     name: 'Chargers & Cables',
     description: 'Fast chargers, adapters and durable cables.',
-    image: '/images/products/apple-usb-c-20w-adapter-1.jpeg',
+    image: img('usb_c_20W_power_adapter_green.jpg'),
   },
   {
     name: 'Speakers',
     description: 'Portable Bluetooth speakers.',
-    image: '/images/products/sovo-beat-sbs-505-1.jpeg',
+    image: img('beat.jpg'),
   },
 ];
 
@@ -47,7 +51,7 @@ export const products = [
     stock: 10,
     isFeatured: true,
     isTrending: true,
-    images: ['/images/products/sovo-gamo-sbt-922-1.jpeg'],
+    images: [img('gamo.jpg')],
     description:
       'SOVO GAMO Series wireless gaming earbuds (SBT-922) with ENC noise reduction, four microphones and a dedicated gaming mode. Tap four times to switch to game mode.',
     specifications: [
@@ -65,7 +69,7 @@ export const products = [
     price: 3800,
     stock: 10,
     isFeatured: true,
-    images: ['/images/products/sovo-beat-sbs-505-1.jpeg', '/images/products/sovo-beat-sbs-505-2.jpeg'],
+    images: [img('beat.jpg')],
     description:
       'SOVO BEAT portable wireless speaker (SBS-505) with Bluetooth 5.4, TF card support and a 2000mAh battery for up to 4 hours of music time.',
     specifications: [
@@ -84,7 +88,7 @@ export const products = [
     price: 6500,
     stock: 10,
     isFeatured: true,
-    images: ['/images/products/apple-usb-c-lightning-cable-1.jpeg'],
+    images: [img('usb_c_to_lightning.jpg')],
     description:
       'Apple USB-C to Lightning cable, 1 metre, for charging and syncing compatible iPhone and iPad devices.',
     specifications: [{ label: 'Length', value: '1 m' }, { label: 'Connectors', value: 'USB-C to Lightning' }],
@@ -99,9 +103,9 @@ export const products = [
     isFeatured: true,
     isTrending: true,
     images: [
-      '/images/products/apple-usb-c-20w-adapter-1.jpeg',
-      '/images/products/apple-usb-c-20w-adapter-2.jpeg',
-      '/images/products/apple-usb-c-20w-adapter-3.jpeg',
+      img('usb_c_20W_power_adapter_green.jpg'),
+      img('usb_c_20W_power_adapter_red.jpg'),
+      img('usb_c_20W_power_adapter_green.jpg'),
     ],
     description: 'Apple 20W USB-C power adapter for fast charging compatible iPhone and iPad models.',
     specifications: [
@@ -118,7 +122,7 @@ export const products = [
     price: 3500,
     stock: 10,
     isTrending: true,
-    images: ['/images/products/zictro-jogo-pro-1.jpeg'],
+    images: [img('zictro_jogo_pro.jpg')],
     description:
       'ZICTRO JOGo PRO gaming earbuds with 40ms ultra-low latency, InstaCharge technology, up to 6 hours music time and IPX5 sweat resistance.',
     specifications: [
@@ -136,7 +140,7 @@ export const products = [
     model: 'NOVA PRO',
     price: 3000,
     stock: 10,
-    images: ['/images/products/zictro-nova-pro-1.jpeg'],
+    images: [img('zictro_nova_pro.jpg')],
     description:
       'ZICTRO NOVA PRO earbuds with quad-mic ENC, up to 7 hours music time, IPX6 splash resistance and rapid charge technology.',
     specifications: [
@@ -155,7 +159,7 @@ export const products = [
     price: 44999,
     stock: 5,
     isFeatured: true,
-    images: ['/images/products/nubia-a36-1.jpeg', '/images/products/nubia-a36-2.jpeg'],
+    images: [img('nubia_A36.jpg'), img('nubia_A36.jpg')],
     description:
       'nubia A36 smartphone with a 6.75-inch display. Colour shown in the photo: light blue. Full specifications will be published once confirmed.',
     specifications: [
@@ -172,7 +176,7 @@ export const products = [
     stock: 5,
     isFeatured: true,
     isTrending: true,
-    images: ['/images/products/redmi-note-14-1.jpeg', '/images/products/redmi-note-14-2.jpeg'],
+    images: [img('redmi_note14.jpg'), img('redmi_note14.jpg')],
     description:
       'Redmi Note 14 smartphone from Xiaomi, shown in Midnight Black. Full specifications will be published once confirmed.',
     specifications: [],
@@ -186,9 +190,9 @@ export const products = [
     stock: 5,
     isFeatured: true,
     images: [
-      '/images/products/samsung-galaxy-a07-1.jpeg',
-      '/images/products/samsung-galaxy-a07-2.jpeg',
-      '/images/products/samsung-galaxy-a07-3.jpeg',
+      img('galaxy_A07-blue.jpg'),
+      img('galaxy_A07_black.jpg'),
+      img('galaxy_A07_blue.jpg'),
     ],
     description:
       'Samsung Galaxy A07 smartphone. Full specifications will be published once confirmed by the store.',
@@ -201,7 +205,7 @@ export const products = [
     model: 'Note 60x',
     price: 27999,
     stock: 5,
-    images: ['/images/products/realme-note-60x-1.jpeg'],
+    images: [img('note_60X.jpg')],
     description:
       'realme Note 60x smartphone with a 5000mAh battery, 64GB storage and ArmorShell protection. Colour shown: green.',
     specifications: [
@@ -217,7 +221,7 @@ export const products = [
     model: 'A100C',
     price: 16999,
     stock: 5,
-    images: ['/images/products/itel-a100c-1.jpeg'],
+    images: [img('itel_A100C.jpg')],
     description:
       'itel A100C smartphone with a 6.6-inch 90Hz display, 64GB storage and DTS sound. Colour shown: light blue.',
     specifications: [
@@ -240,7 +244,7 @@ export const banners = [
     title: 'Accessories for every device',
     subtitle: 'Chargers · Cables · Audio',
     description: 'Browse chargers, cables, earbuds and speakers from the brands you trust.',
-    image: '/images/products/apple-usb-c-20w-adapter-1.jpeg',
+    image: img('usb_c_20W_power_adapter_green.jpg'),
     link: '/shop',
     buttonText: 'Shop accessories',
     placement: 'promo',

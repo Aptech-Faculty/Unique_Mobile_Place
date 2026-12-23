@@ -14,8 +14,8 @@ export default function AuthShell({ title, subtitle, children, footer }) {
           Shop from brands like Samsung, Apple, Xiaomi, realme, nubia, itel, SOVO and ZICTRO with Cash on Delivery.
         </p>
         <div className="mt-10 grid grid-cols-2 gap-3">
-          <img src="/images/products/galaxy_A07_black.jpg" alt="" className="aspect-square rounded-2xl object-contain bg-white/5 p-4" />
-          <img src="/images/products/gamo.jpg" alt="" className="aspect-square rounded-2xl object-contain bg-white/5 p-4" />
+          <img src="/api/upload/image/galaxy_A07_black.jpg" alt="" className="aspect-square rounded-2xl object-contain bg-white/5 p-4" />
+          <img src="/api/upload/image/gamo.jpg" alt="" className="aspect-square rounded-2xl object-contain bg-white/5 p-4" />
         </div>
       </div>
 
